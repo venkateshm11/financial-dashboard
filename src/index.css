@@ -1,0 +1,287 @@
+/* ── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── Tailwind v4 ──────────────────────────────────────────────────────────── */
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS  (CSS custom properties)
+   All colors, fonts, spacing, shadows live here.
+   Components never hardcode values — they always use var(--token).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Backgrounds ── */
+  --bg-base:       #0a0b0f;   /* page background */
+  --bg-surface:    #111318;   /* cards, sidebar */
+  --bg-elevated:   #181b22;   /* modals, dropdowns */
+  --bg-subtle:     #1e2230;   /* inputs, tags */
+
+  /* ── Borders ── */
+  --border:        #252a38;
+  --border-subtle: #1a1e2a;
+
+  /* ── Text ── */
+  --text-primary:   #f0f2f8;
+  --text-secondary: #8b90a0;
+  --text-muted:     #4a5068;
+
+  /* ── Accent — electric green ── */
+  --accent:      #00e5a0;
+  --accent-dim:  rgba(0, 229, 160, 0.12);
+  --accent-glow: rgba(0, 229, 160, 0.25);
+
+  /* ── Semantic colors ── */
+  --red:        #ff4d6a;
+  --red-dim:    rgba(255, 77, 106, 0.12);
+
+  --blue:       #4d9fff;
+  --blue-dim:   rgba(77, 159, 255, 0.12);
+
+  --yellow:     #ffd166;
+  --yellow-dim: rgba(255, 209, 102, 0.12);
+
+  --purple:     #b47dff;
+  --purple-dim: rgba(180, 125, 255, 0.12);
+
+  --orange:     #ff9f43;
+  --orange-dim: rgba(255, 159, 67, 0.12);
+
+  /* ── Typography ── */
+  --font-display: 'Syne', sans-serif;        /* headings, logo */
+  --font-body:    'Inter', sans-serif;        /* everything else */
+  --font-mono:    'JetBrains Mono', monospace;/* numbers, badges, code */
+
+  /* ── Border radius ── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* ── Shadows ── */
+  --shadow-sm:   0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 32px rgba(0, 229, 160, 0.15);
+
+  /* ── Transitions ── */
+  --transition: 0.2s ease;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   LIGHT THEME
+   Switch by setting data-theme="light" on <html>.
+   Only override the tokens that change — everything else inherits.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="light"] {
+  --bg-base:       #f0f2f8;
+  --bg-surface:    #ffffff;
+  --bg-elevated:   #f9fafb;
+  --bg-subtle:     #eef0f6;
+
+  --border:        #dde1ef;
+  --border-subtle: #eceef6;
+
+  --text-primary:   #0d0f1a;
+  --text-secondary: #5a6180;
+  --text-muted:     #9ba3bf;
+
+  --accent:      #00b87a;
+  --accent-dim:  rgba(0, 184, 122, 0.10);
+  --accent-glow: rgba(0, 184, 122, 0.20);
+
+  --shadow-sm:   0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 24px rgba(0, 184, 122, 0.12);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   GLOBAL RESETS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14px;         /* base — rem units scale from here */
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   CUSTOM SCROLLBAR
+   ══════════════════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+   Small reusable helpers used across the whole app.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Font families */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-mono    { font-family: var(--font-mono); }
+
+/* Card surfaces */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border);
+}
+
+.card-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Text helpers */
+.text-accent     { color: var(--accent); }
+.text-red        { color: var(--red); }
+.text-blue       { color: var(--blue); }
+.text-yellow     { color: var(--yellow); }
+.text-purple     { color: var(--purple); }
+.text-muted      { color: var(--text-muted); }
+.text-secondary  { color: var(--text-secondary); }
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   ANIMATIONS & KEYFRAMES
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInFast {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animation utility classes */
+.animate-fade-in    { animation: fadeIn 0.4s ease forwards; }
+.animate-fade-fast  { animation: fadeInFast 0.2s ease forwards; }
+.animate-slide-left { animation: slideInLeft 0.35s ease forwards; }
+.animate-slide-up   { animation: slideInUp 0.35s ease forwards; }
+.animate-scale-in   { animation: scaleIn 0.3s ease forwards; }
+.animate-spin       { animation: spin 0.8s linear infinite; }
+
+/* Stagger children — wrap a list in .stagger and each child gets a delay */
+.stagger > * {
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+.stagger > *:nth-child(1)  { animation-delay: 0.04s; }
+.stagger > *:nth-child(2)  { animation-delay: 0.08s; }
+.stagger > *:nth-child(3)  { animation-delay: 0.12s; }
+.stagger > *:nth-child(4)  { animation-delay: 0.16s; }
+.stagger > *:nth-child(5)  { animation-delay: 0.20s; }
+.stagger > *:nth-child(6)  { animation-delay: 0.24s; }
+.stagger > *:nth-child(7)  { animation-delay: 0.28s; }
+.stagger > *:nth-child(8)  { animation-delay: 0.32s; }
+
+/* Skeleton loading shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
